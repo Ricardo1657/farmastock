@@ -1,0 +1,48 @@
+### Ejecutar con el backend de esta versión, puerto 8081
+@base = http://localhost:8081/api
+
+### Salud
+GET {{base}}/health
+
+### Clientes reales
+GET {{base}}/clientes
+
+### Crear cliente ficticio (cambiar documento al repetir)
+POST {{base}}/clientes
+Content-Type: application/json
+
+{"nombre":"Demo","apellido":"Defensa","documento":"DEF-HTTP-001","telefono":"","email":"","activo":true}
+
+### Ajustar IDs con los valores de las respuestas
+@clienteId = 1
+@ventaId = 1
+
+### Crear borrador
+POST {{base}}/ventas
+Content-Type: application/json
+
+{"clienteId":{{clienteId}},"concepto":"Demostración HTTP","total":25.50}
+
+### Consulta de detalle
+GET {{base}}/ventas/{{ventaId}}
+
+### Editar solo un borrador
+PUT {{base}}/ventas/{{ventaId}}
+Content-Type: application/json
+
+{"clienteId":{{clienteId}},"concepto":"Concepto actualizado","total":30.00}
+
+### Confirmar
+POST {{base}}/ventas/{{ventaId}}/confirmar
+
+### Anular una confirmada
+POST {{base}}/ventas/{{ventaId}}/anular
+Content-Type: application/json
+
+{"motivo":"Error de registro de demostración"}
+
+### Filtrar ventas por cliente
+GET {{base}}/ventas?clienteId={{clienteId}}
+
+### DELETE solo para un borrador desechable; confirmadas/anuladas devuelven 409
+DELETE {{base}}/ventas/{{ventaId}}
