@@ -12,9 +12,28 @@ spring:
     properties:
       hibernate:
         default_schema: farmastock
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
   flyway:
     enabled: true
     default-schema: farmastock
     schemas: farmastock
 server:
   port: ${SERVER_PORT:8081}
+farmastock:
+  security:
+    # false: API abierta, como en las Guías 08-10 (el frontend web sigue funcionando igual).
+    # true: todo /api exige un token Bearer, excepto /api/health y /api/auth/login (Guía 11).
+    required: ${FARMASTOCK_AUTH_REQUIRED:false}
+  jwt:
+    # SOLO LABORATORIO. Define FARMASTOCK_JWT_SECRET (32+ caracteres) fuera del código.
+    secret: ${FARMASTOCK_JWT_SECRET:solo-laboratorio-cambiar-este-secreto-de-32-bytes}
+    minutos: ${FARMASTOCK_JWT_MINUTES:60}
+  demo:
+    # Cuenta de DEMOSTRACIÓN para la clase. Nunca usarla en un servidor expuesto.
+    user: ${FARMASTOCK_DEMO_USER:profesor}
+    password: ${FARMASTOCK_DEMO_PASSWORD:Clave123!}
+  comprobantes:
+    directorio: ${FARMASTOCK_COMPROBANTES_DIR:archivos-dev/comprobantes}

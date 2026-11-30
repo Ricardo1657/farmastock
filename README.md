@@ -1,6 +1,6 @@
 # Farmastock para defensa
 
-Versión académica pequeña con exactamente **dos entidades de negocio: Cliente y Venta**, relacionadas 1:N. Incluye backend Java 21/Spring Boot/PostgreSQL y frontend React/TypeScript/Vite. Está separada del proyecto completo y usa otra base de datos.
+Versión académica pequeña con exactamente **dos entidades de negocio: Cliente y Venta**, relacionadas 1:N. Incluye backend Java 21/Spring Boot/PostgreSQL, frontend React/TypeScript/Vite y app móvil Android React Native/Expo (`mobile/`). Está separada del proyecto completo y usa otra base de datos.
 
 ## Qué puedes demostrar
 
@@ -67,13 +67,37 @@ API_PROXY_TARGET=http://localhost:8081
 
 Reinicia Vite. También puedes configurar una URL directa en VITE_API_URL; CORS permite localhost/127.0.0.1 en 5174 y 4174. Otros orígenes se configuran en el backend mediante APP_CORS_ALLOWED_ORIGINS.
 
-## 4 Preparar la defensa
+## 4 App móvil Android (mobile/)
+
+Sigue `mobile/README.md`. En resumen, con el backend en marcha y el emulador de Android Studio abierto:
+
+```powershell
+cd mobile
+npm install
+npx expo start --clear
+```
+
+Pulsa `a` para abrir la app en el emulador (usa Expo Go). La app llama a `http://10.0.2.2:8081/api`.
+Para el área remota con login (Guía 11) arranca el backend con seguridad activada:
+
+```powershell
+$env:FARMASTOCK_AUTH_REQUIRED='true'
+$env:FARMASTOCK_JWT_SECRET='un-secreto-propio-de-mas-de-32-caracteres'
+$env:FARMASTOCK_DEMO_USER='profesor'
+$env:FARMASTOCK_DEMO_PASSWORD='Clave123!'
+.\mvnw.cmd spring-boot:run
+```
+
+En IntelliJ agrega esas variables a la configuración Application. Con `FARMASTOCK_AUTH_REQUIRED=true` el frontend web
+deja de funcionar porque no tiene login: para la defensa web arranca el backend sin esa variable.
+
+## 5 Preparar la defensa
 
 Empieza por `docs/GUION-DEFENSA.md`. Explica los dos modelos y sigue un POST desde el formulario hasta PostgreSQL. `docs/MODELO-Y-API.md` contiene el diagrama, reglas y endpoints; `docs/ALINEACION-GUIAS.md` indica qué patrón del curso demuestra cada parte.
 
 Comprueba la persistencia con backend/database/01-verificar.sql. También tienes backend/requests.http para el HTTP Client de IntelliJ.
 
-## 5 Compilar y probar
+## 6 Compilar y probar
 
 Backend, desde backend:
 
@@ -82,7 +106,7 @@ Backend, desde backend:
 .\mvnw.cmd package
 ```
 
-Las pruebas de integración requieren una base **farmastock_defensa_test** separada. Antes de cada caso vacían únicamente sus dos tablas; verifican el nombre de la base antes de hacerlo. Nunca configures una base con datos de trabajo para esas pruebas.
+`SeguridadYComprobanteTest` prueba el login JWT y los comprobantes sin base de datos. Las pruebas de integración requieren una base **farmastock_defensa_test** separada. Antes de cada caso vacían únicamente sus dos tablas; verifican el nombre de la base antes de hacerlo. Nunca configures una base con datos de trabajo para esas pruebas.
 
 ```powershell
 $env:TEST_DB_URL='jdbc:postgresql://localhost:55436/farmastock_defensa_test'

@@ -4,6 +4,19 @@
 ### Salud
 GET {{base}}/health
 
+### Login (Guía 11). Copia accessToken en @token. Solo es obligatorio con FARMASTOCK_AUTH_REQUIRED=true
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"username":"profesor","password":"Clave123!"}
+
+### Pega aquí el token del login (no lo subas a Git)
+@token = PEGAR_TOKEN
+
+### Con seguridad activada, sin token devuelve 401; con token, 200
+GET {{base}}/clientes
+Authorization: Bearer {{token}}
+
 ### Clientes reales
 GET {{base}}/clientes
 
@@ -46,3 +59,20 @@ GET {{base}}/ventas?clienteId={{clienteId}}
 
 ### DELETE solo para un borrador desechable; confirmadas/anuladas devuelven 409
 DELETE {{base}}/ventas/{{ventaId}}
+
+### Comprobante de una venta (Guía 13): JPEG/PNG de hasta 4 MB en el campo "foto".
+### Coloca una imagen llamada comprobante-ejemplo.jpg junto a este archivo antes de enviarlo.
+POST {{base}}/ventas/{{ventaId}}/comprobante
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=FARMA
+
+--FARMA
+Content-Disposition: form-data; name="foto"; filename="comprobante.jpg"
+Content-Type: image/jpeg
+
+< ./comprobante-ejemplo.jpg
+--FARMA--
+
+### Ver el comprobante guardado (404 si la venta no tiene)
+GET {{base}}/ventas/{{ventaId}}/comprobante
+Authorization: Bearer {{token}}

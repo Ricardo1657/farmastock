@@ -21,4 +21,11 @@ El usuario solicitó explícitamente una versión menor de dos entidades. Se ada
 
 El CRUD de Venta permite editar/reasignar/eliminar únicamente BORRADOR. CONFIRMADA solo puede anularse con motivo, sin borrar el registro. Esto permite demostrar los verbos HTTP y mantener una regla coherente con el contexto de Farmastock.
 
-No se presenta esta versión como cumplimiento del alcance completo de farmacia: faltan por diseño productos, lotes, inventario, ventas con artículos, roles, móvil y otras funciones. Tampoco se fabrican commits por etapa ni evidencia personal de defensa. El código consolida los patrones para facilitar una demostración pequeña.
+No se presenta esta versión como cumplimiento del alcance completo de farmacia: faltan por diseño productos, lotes, inventario, ventas con artículos, roles y otras funciones. Tampoco se fabrican commits por etapa ni evidencia personal de defensa. El código consolida los patrones para facilitar una demostración pequeña.
+
+## Guías móviles 04–15 (carpeta `mobile/`)
+
+La app React Native + Expo adapta ParkFlow360 (Cliente/Vehículo) a **Cliente/Venta**. `mobile/README.md` indica qué
+archivo cubre cada guía. Para las Guías 11 y 13 el backend agrega `POST /api/auth/login` (JWT, desactivado por defecto)
+y `POST|GET /api/ventas/{id}/comprobante`; el resto de la API no cambia. El campo `version` de ParkFlow360 no existe en
+FarmaStock: la sincronización offline aplica el último cambio enviado.
