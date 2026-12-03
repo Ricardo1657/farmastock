@@ -37,9 +37,9 @@
     "vitest": "^5.1.2"
   },
   "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "web": "expo start --web",
+    "start": "expo start --port 8082",
+    "android": "expo start --android --port 8082",
+    "web": "expo start --web --port 8082",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "lint": "expo lint",

@@ -13,14 +13,16 @@ Se conecta al mismo backend Spring Boot del proyecto (`../backend`, puerto 8081)
 ## Arranque rápido (PowerShell, dentro de esta carpeta `mobile`)
 ```powershell
 npm install
-npx expo start --clear
+npx expo start --clear --port 8082
 ```
+Expo (Metro) usa el puerto 8082 porque el 8081 lo ocupa el backend. También puedes usar `npm run android`.
+
 Con el emulador abierto, pulsa **a** en la terminal de Expo. La URL de la API está en `.env`:
 ```dotenv
 EXPO_PUBLIC_API_URL=http://10.0.2.2:8081/api
 ```
 10.0.2.2 es la PC vista desde el emulador. En un teléfono real usa la IP de tu PC en la misma red.
-Después de cambiar `.env`, reinicia con `npx expo start --clear`.
+Después de cambiar `.env`, reinicia con `npx expo start --clear --port 8082`.
 
 ## Verificación
 ```powershell

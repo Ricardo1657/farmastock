@@ -3,3 +3,6 @@ target/
 .env
 *.log
 archivos-dev/
+
+# Configuraciones locales de IntelliJ (pueden llevar tu clave de PostgreSQL)
+.run/

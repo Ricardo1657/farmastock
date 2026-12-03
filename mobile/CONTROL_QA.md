@@ -11,7 +11,7 @@
 2. `npx vitest run` y capturar el conteo aprobado (35 pruebas).
 3. `npx expo-doctor` y registrar advertencias de compatibilidad.
 4. Arrancar PostgreSQL y el backend FarmaStock (puerto 8081) con seguridad activada.
-5. Abrir el emulador y ejecutar `npx expo start --clear`, luego tecla `a`.
+5. Abrir el emulador y ejecutar `npx expo start --clear --port 8082`, luego tecla `a`.
 6. Diagnóstico: `GET /health` debe responder `HTTP 200 - OK - farmastock-defensa`.
 7. Iniciar sesión; crear un cliente remoto y anotar su ID; verificarlo con `backend/database/01-verificar.sql`.
 8. Crear dos ventas para ese cliente (relación 1:N); confirmar una y anular otra con motivo.

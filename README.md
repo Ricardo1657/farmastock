@@ -74,7 +74,7 @@ Sigue `mobile/README.md`. En resumen, con el backend en marcha y el emulador de 
 ```powershell
 cd mobile
 npm install
-npx expo start --clear
+npx expo start --clear --port 8082
 ```
 
 Pulsa `a` para abrir la app en el emulador (usa Expo Go). La app llama a `http://10.0.2.2:8081/api`.
