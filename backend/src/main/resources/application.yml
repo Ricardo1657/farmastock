@@ -21,7 +21,8 @@ spring:
     default-schema: farmastock
     schemas: farmastock
 server:
-  port: ${SERVER_PORT:8081}
+  # Render inyecta PORT (normalmente 10000); en IntelliJ se sigue usando SERVER_PORT=8081.
+  port: ${PORT:${SERVER_PORT:8081}}
 farmastock:
   security:
     # false: API abierta, como en las Guías 08-10 (el frontend web sigue funcionando igual).
