@@ -2,8 +2,9 @@ import Constants from 'expo-constants';
 import { tokenStorage } from '../../security/tokenStorage';
 
 /**
- * URL pública de la API. Se define en mobile/.env con EXPO_PUBLIC_API_URL=http://<IP-LAN-de-la-PC>:8081/api.
- * Si falta, se usa la misma IP de la PC que sirve Metro (la que Expo Go leyó en el QR), con el puerto 8081 del backend.
+ * URL de la API. En el APK la inyecta EAS desde eas.json (EXPO_PUBLIC_API_URL=https://<servicio>.onrender.com/api).
+ * En desarrollo con Expo Go se define en mobile/.env (IP LAN de la PC o la URL de Render).
+ * Si falta, en desarrollo se usa la IP de la PC que sirve Metro con el puerto 8081 del backend.
  */
 function urlPorDefecto(): string {
   const host = Constants.expoConfig?.hostUri?.split(':')[0];
@@ -11,6 +12,14 @@ function urlPorDefecto(): string {
 }
 
 export const API_URL = (process.env.EXPO_PUBLIC_API_URL || urlPorDefecto()).replace(/\/+$/, '');
+
+/**
+ * Render Free suspende el backend tras 15 min sin uso y tarda cerca de un minuto en despertar (cold start).
+ * Por eso la primera petición puede tardar: se espera hasta 70 s antes de abortar.
+ */
+export const TIEMPO_ESPERA_MS = 70000;
+export const MENSAJE_TIEMPO_AGOTADO =
+  'Tiempo de espera agotado (70 s). Si el servidor estaba suspendido, puede estar despertando: vuelve a intentarlo en unos segundos.';
 
 /** Error con el formato ErrorResponse del backend: status, message y fieldErrors. */
 export class ApiError extends Error {
@@ -53,7 +62,7 @@ export async function apiRequest<T>(ruta: string, opciones: RequestInit = {}): P
   if (!ruta.startsWith('/')) throw new Error('La ruta debe comenzar con /');
   const token = await tokenStorage.leer();
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000);
+  const timeout = setTimeout(() => controller.abort(), TIEMPO_ESPERA_MS);
   try {
     const respuesta = await fetch(`${API_URL}${ruta}`, {
       ...opciones,
@@ -81,7 +90,7 @@ export async function apiRequest<T>(ruta: string, opciones: RequestInit = {}): P
     return datos as T;
   } catch (error) {
     if (error instanceof ApiError) throw error;
-    if (error instanceof Error && error.name === 'AbortError') throw new Error('Tiempo de espera agotado (10 s). ¿Está encendido el backend?');
+    if (error instanceof Error && error.name === 'AbortError') throw new Error(MENSAJE_TIEMPO_AGOTADO);
     throw new Error(`Error de conexión con ${API_URL}. Comprueba la URL y que el backend esté en marcha.`);
   } finally {
     clearTimeout(timeout);

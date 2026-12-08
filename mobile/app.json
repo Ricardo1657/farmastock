@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "FarmaStock Mobile",
+    "name": "FarmaStock",
     "slug": "farmastock-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -18,13 +18,14 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.farmastock.defensa.mobile",
+      "package": "com.ricardo.farmastock",
       "permissions": [
         "android.permission.CAMERA"
       ],
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO"
-      ]
+      ],
+      "versionCode": 1
     },
     "web": {
       "output": "single",
@@ -54,7 +55,7 @@
         "expo-build-properties",
         {
           "android": {
-            "usesCleartextTraffic": true
+            "usesCleartextTraffic": false
           }
         }
       ]
@@ -62,6 +63,17 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "998933f6-7370-40b9-9ffc-044647eafb77"
+      }
+    },
+    "owner": "ricky1657"
   }
 }
