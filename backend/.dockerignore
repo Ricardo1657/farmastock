@@ -1,0 +1,15 @@
+target/
+.git
+.gitignore
+.idea/
+.run/
+.vscode/
+*.iml
+*.log
+.env
+.env.*
+archivos-dev/
+database/
+requests.http
+Dockerfile
+.dockerignore
