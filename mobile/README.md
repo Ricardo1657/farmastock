@@ -17,12 +17,19 @@ npx expo start --clear --port 8082
 ```
 Expo (Metro) usa el puerto 8082 porque el 8081 lo ocupa el backend. También puedes usar `npm run android`.
 
-Con el emulador abierto, pulsa **a** en la terminal de Expo. La URL de la API está en `.env`:
+### Teléfono físico con Expo Go (recomendado con 8 GB de RAM)
+Copia `.env.example` como `.env` y pon la IP LAN de tu PC (`ipconfig`, adaptador Wi-Fi):
 ```dotenv
-EXPO_PUBLIC_API_URL=http://10.0.2.2:8081/api
+EXPO_PUBLIC_API_URL=http://192.168.0.11:8081/api
 ```
-10.0.2.2 es la PC vista desde el emulador. En un teléfono real usa la IP de tu PC en la misma red.
-Después de cambiar `.env`, reinicia con `npx expo start --clear --port 8082`.
+En un teléfono real `localhost` y `10.0.2.2` NO apuntan a la PC. Si `.env` no existe, la app usa
+la misma IP desde la que Expo Go cargó el código, con el puerto 8081.
+Escanea el QR con Expo Go (teléfono y PC en la misma Wi-Fi). Si la red aísla a los clientes,
+`npx expo start --tunnel --port 8082` sirve para Metro, pero NO expone el backend.
+Después de cambiar `.env` (por ejemplo, al cambiar de Wi-Fi), reinicia con `npx expo start --clear --port 8082`.
+
+### Emulador
+En el emulador de Android la PC es `http://10.0.2.2:8081/api`.
 
 ## Verificación
 ```powershell

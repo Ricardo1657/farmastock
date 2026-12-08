@@ -1,5 +1,7 @@
 # Farmastock para defensa
 
+> **Para ejecutarlo en otra PC y en un celular con Expo Go, sigue [COMO_EJECUTAR.md](COMO_EJECUTAR.md) paso a paso.**
+
 Versión académica pequeña con exactamente **dos entidades de negocio: Cliente y Venta**, relacionadas 1:N. Incluye backend Java 21/Spring Boot/PostgreSQL, frontend React/TypeScript/Vite y app móvil Android React Native/Expo (`mobile/`). Está separada del proyecto completo y usa otra base de datos.
 
 ## Qué puedes demostrar

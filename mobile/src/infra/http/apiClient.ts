@@ -1,7 +1,16 @@
+import Constants from 'expo-constants';
 import { tokenStorage } from '../../security/tokenStorage';
 
-/** URL pública de la API. En el emulador Android 10.0.2.2 apunta a la PC anfitriona. */
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'http://10.0.2.2:8081/api').replace(/\/+$/, '');
+/**
+ * URL pública de la API. Se define en mobile/.env con EXPO_PUBLIC_API_URL=http://<IP-LAN-de-la-PC>:8081/api.
+ * Si falta, se usa la misma IP de la PC que sirve Metro (la que Expo Go leyó en el QR), con el puerto 8081 del backend.
+ */
+function urlPorDefecto(): string {
+  const host = Constants.expoConfig?.hostUri?.split(':')[0];
+  return host ? `http://${host}:8081/api` : '';
+}
+
+export const API_URL = (process.env.EXPO_PUBLIC_API_URL || urlPorDefecto()).replace(/\/+$/, '');
 
 /** Error con el formato ErrorResponse del backend: status, message y fieldErrors. */
 export class ApiError extends Error {
