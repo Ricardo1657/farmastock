@@ -28,7 +28,7 @@ export default function Diagnostico() {
     <ScrollView contentContainerStyle={styles.contenido}>
       <Text style={styles.titulo}>Diagnóstico REST</Text>
       <Text style={styles.label}>URL efectiva: {API_URL}</Text>
-      <Text style={styles.label}>En un teléfono físico la URL debe usar la IP LAN de la PC (misma Wi-Fi), nunca localhost.</Text>
+      <Text style={styles.label}>El APK usa la URL HTTPS de Render. La primera prueba tras 15 min sin uso puede tardar hasta un minuto mientras el servidor despierta.</Text>
       <Text style={styles.label}>Que el navegador de la PC abra /api/health NO confirma la conexión desde Android.</Text>
       <Boton texto="Probar GET /health" onPress={() => void probar()} deshabilitado={cargando} estilo={styles.boton} />
       {cargando && <ActivityIndicator size="large" />}
