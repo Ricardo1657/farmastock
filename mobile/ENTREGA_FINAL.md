@@ -6,7 +6,9 @@
 - Repositorio: https://github.com/Ricardo1657/farmastock (commit de entrega: )
 - Versión de Expo / React Native / Node: Expo SDK 58 · React Native 0.88 · Node 22+
 - Paquete Android: `com.ricardo.farmastock`
-- APK de distribución de prueba (`eas build -p android --profile preview`): enlace de EAS:
+- APK de distribución de prueba (`eas build -p android --profile preview`):
+  https://expo.dev/artifacts/eas/7fHA-sjapJ18_q3p7oFhe-KhoToODVPFoVyhr-KNFVw.apk
+  (página del build con QR: https://expo.dev/accounts/ricky1657/projects/farmastock-mobile/builds/7e6eabb3-04d5-487e-9caa-2fd75aa13745)
 - Backend y PostgreSQL: Spring Boot `backend/` en **Render** (Docker + Render Postgres),
   API pública `https://farmastock-ivny.onrender.com/api`
 - Usuario de demostración: `profesor`. La contraseña se entrega aparte: vive solo en las variables
